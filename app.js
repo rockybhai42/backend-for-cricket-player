@@ -8,7 +8,11 @@ import playerRoutes from "./routes/playerRoutes.js";
 dotenv.config();
 
 const app = express();
-app.use(cors({ origin: process.env.VALID_ORIGINS }));
+const allowedOrigins =
+  process.env.VALID_ORIGINS?.split(",")
+    .map((o) => o.replace(/\s+/g, ""))
+    .filter(Boolean) ?? [];
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/players", playerRoutes);
